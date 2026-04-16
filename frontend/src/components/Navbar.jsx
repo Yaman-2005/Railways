@@ -11,7 +11,7 @@ function Navbar({ user, onLogout }) {
       const isDark = JSON.parse(saved);
       setIsDarkMode(isDark);
       if (isDark) {
-        document.body.classList.add('dark-mode');
+        document.documentElement.classList.add('dark');
       }
     }
   }, []);
@@ -22,9 +22,9 @@ function Navbar({ user, onLogout }) {
     localStorage.setItem('darkMode', JSON.stringify(newValue));
     
     if (newValue) {
-      document.body.classList.add('dark-mode');
+      document.documentElement.classList.add('dark');
     } else {
-      document.body.classList.remove('dark-mode');
+      document.documentElement.classList.remove('dark');
     }
   };
 
@@ -34,35 +34,51 @@ function Navbar({ user, onLogout }) {
   };
 
   return (
-    <div className="navbar">
-      <h1>🚂 Railway Reservation System</h1>
-      <ul className="nav-links">
-        <li>
-          <span>Welcome, {user?.username}</span>
-        </li>
-        {user?.role === 'passenger' && (
-          <>
-            <li><a onClick={() => navigate('/dashboard')}>Dashboard</a></li>
-            <li><a onClick={() => navigate('/trains')}>Find Trains</a></li>
-            <li><a onClick={() => navigate('/reservations')}>My Reservations</a></li>
-            <li><a onClick={() => navigate('/balance')}>Balance</a></li>
-          </>
-        )}
-        {(user?.role === 'train_official' || user?.role === 'crm_official') && (
-          <>
-            <li><a onClick={() => navigate('/dashboard')}>Dashboard</a></li>
-            <li><a onClick={() => navigate('/manage-trains')}>Manage Trains</a></li>
-            <li><a onClick={() => navigate('/reports')}>Reports</a></li>
-          </>
-        )}
-        <li>
-          <button className="dark-mode-toggle" onClick={toggleDarkMode} title="Toggle Dark Mode">
-            {isDarkMode ? '☀️' : '🌙'}
-          </button>
-        </li>
-        <li><button onClick={handleLogout}>Logout</button></li>
-      </ul>
-    </div>
+    <nav className="sticky top-0 z-50 bg-primary-500 dark:bg-primary-700 shadow-lg">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          <div className="flex items-center gap-2">
+            <span className="text-2xl">🚂</span>
+            <h1 className="text-xl font-bold text-white hidden sm:block">Railway Reservation</h1>
+          </div>
+
+          <div className="hidden md:flex items-center gap-6">
+            {user?.role === 'passenger' && (
+              <>
+                <button onClick={() => navigate('/dashboard')} className="text-white hover:bg-primary-600 px-3 py-2 rounded-lg transition">Dashboard</button>
+                <button onClick={() => navigate('/trains')} className="text-white hover:bg-primary-600 px-3 py-2 rounded-lg transition">Find Trains</button>
+                <button onClick={() => navigate('/reservations')} className="text-white hover:bg-primary-600 px-3 py-2 rounded-lg transition">Reservations</button>
+                <button onClick={() => navigate('/balance')} className="text-white hover:bg-primary-600 px-3 py-2 rounded-lg transition">Balance</button>
+              </>
+            )}
+            {(user?.role === 'train_official' || user?.role === 'crm_official') && (
+              <>
+                <button onClick={() => navigate('/dashboard')} className="text-white hover:bg-primary-600 px-3 py-2 rounded-lg transition">Dashboard</button>
+                <button onClick={() => navigate('/manage-trains')} className="text-white hover:bg-primary-600 px-3 py-2 rounded-lg transition">Manage Trains</button>
+                <button onClick={() => navigate('/reports')} className="text-white hover:bg-primary-600 px-3 py-2 rounded-lg transition">Reports</button>
+              </>
+            )}
+          </div>
+
+          <div className="flex items-center gap-3">
+            <span className="text-white text-sm hidden sm:inline">Welcome, {user?.username}!</span>
+            <button 
+              onClick={toggleDarkMode} 
+              className="btn-icon text-white hover:bg-primary-600"
+              title="Toggle Dark Mode"
+            >
+              {isDarkMode ? '☀️' : '🌙'}
+            </button>
+            <button 
+              onClick={handleLogout}
+              className="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded-lg transition"
+            >
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
   );
 }
 

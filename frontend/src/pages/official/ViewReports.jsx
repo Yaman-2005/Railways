@@ -31,90 +31,95 @@ function ViewReports({ user }) {
   };
 
   return (
-    <div className="container">
-      <h2 style={{ marginBottom: '20px', color: '#002366' }}>Reports & Analytics</h2>
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-8">📊 Reports & Analytics</h1>
 
-      <div className="form-card" style={{ marginBottom: '20px' }}>
-        <label htmlFor="reportType">Select Report Type:</label>
-        <select
-          id="reportType"
-          value={reportType}
-          onChange={(e) => setReportType(e.target.value)}
-          style={{ marginTop: '10px' }}
-        >
-          <option value="reservations">Reservations by Train</option>
-          {user?.role === 'crm_official' && (
-            <option value="revenue">Revenue Report</option>
-          )}
-        </select>
-      </div>
+        <div className="card p-6 mb-8">
+          <label className="form-label">Select Report Type</label>
+          <select
+            value={reportType}
+            onChange={(e) => setReportType(e.target.value)}
+            className="form-input mt-2"
+          >
+            <option value="reservations">📌 Reservations by Train</option>
+            {user?.role === 'crm_official' && (
+              <option value="revenue">💰 Revenue Report</option>
+            )}
+          </select>
+        </div>
 
-      {error && <div className="alert alert-error">{error}</div>}
+        {error && <div className="alert-error mb-6">{error}</div>}
 
-      {loading ? (
-        <div>Loading report...</div>
-      ) : !reportData || reportData.length === 0 ? (
-        <div className="alert alert-info">No data available for this report</div>
-      ) : (
-        <div className="table-container">
-          <table>
-            <thead>
-              <tr>
-                {reportType === 'reservations' ? (
-                  <>
-                    <th>Train Name</th>
-                    <th>Route</th>
-                    <th>Date</th>
-                    <th>Departure Time</th>
-                    <th>Total Seats</th>
-                    <th>Available</th>
-                    <th>Confirmed Bookings</th>
-                    <th>Total Tickets Booked</th>
-                    <th>Waitlisted</th>
-                  </>
-                ) : (
-                  <>
-                    <th>Date</th>
-                    <th>Train Name</th>
-                    <th>Route</th>
-                    <th>Total Reservations</th>
-                    <th>Total Revenue</th>
-                    <th>Total Paid</th>
-                  </>
-                )}
-              </tr>
-            </thead>
-            <tbody>
-              {reportData.map((row, idx) => (
-                <tr key={idx}>
+        {loading ? (
+          <div className="card p-8 text-center">
+            <p className="text-gray-600 dark:text-gray-400">Loading report...</p>
+          </div>
+        ) : !reportData || reportData.length === 0 ? (
+          <div className="card p-8 text-center">
+            <p className="text-gray-600 dark:text-gray-400">No data available for this report</p>
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="bg-primary-500 dark:bg-primary-600 text-white">
                   {reportType === 'reservations' ? (
                     <>
-                      <td>{row.name}</td>
-                      <td>{row.from_city} → {row.to_city}</td>
-                      <td>{row.date}</td>
-                      <td>{new Date(row.departure_time).toLocaleTimeString()}</td>
-                      <td>{row.total_seats}</td>
-                      <td>{row.available_seats}</td>
-                      <td>{row.confirmed_reservations || 0}</td>
-                      <td>{row.total_tickets_booked || 0}</td>
-                      <td>{row.waitlisted_count || 0}</td>
+                      <th className="table-header">Train Name</th>
+                      <th className="table-header">Route</th>
+                      <th className="table-header">Date</th>
+                      <th className="table-header">Departure Time</th>
+                      <th className="table-header">Total Seats</th>
+                      <th className="table-header">Available</th>
+                      <th className="table-header">Confirmed</th>
+                      <th className="table-header">Booked</th>
+                      <th className="table-header">Waitlisted</th>
                     </>
                   ) : (
                     <>
-                      <td>{row.date}</td>
-                      <td>{row.name}</td>
-                      <td>{row.from_city} → {row.to_city}</td>
-                      <td>{row.reservation_count}</td>
-                      <td>₹{row.total_revenue?.toFixed(2) || '0.00'}</td>
-                      <td>₹{row.total_paid?.toFixed(2) || '0.00'}</td>
+                      <th className="table-header">Date</th>
+                      <th className="table-header">Train Name</th>
+                      <th className="table-header">Route</th>
+                      <th className="table-header">Reservations</th>
+                      <th className="table-header">Total Revenue</th>
+                      <th className="table-header">Total Paid</th>
                     </>
                   )}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+              </thead>
+              <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+                {reportData.map((row, idx) => (
+                  <tr key={idx} className="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition">
+                    {reportType === 'reservations' ? (
+                      <>
+                        <td className="table-cell font-semibold">{row.name}</td>
+                        <td className="table-cell">{row.from_city} → {row.to_city}</td>
+                        <td className="table-cell">{row.date}</td>
+                        <td className="table-cell">{new Date(row.departure_time).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</td>
+                        <td className="table-cell font-semibold">{row.total_seats}</td>
+                        <td className="table-cell text-green-600 dark:text-green-400">{row.available_seats}</td>
+                        <td className="table-cell"><span className="badge-confirmed">{row.confirmed_reservations || 0}</span></td>
+                        <td className="table-cell font-semibold">{row.total_tickets_booked || 0}</td>
+                        <td className="table-cell"><span className="badge-waitlisted">{row.waitlisted_count || 0}</span></td>
+                      </>
+                    ) : (
+                      <>
+                        <td className="table-cell">{row.date}</td>
+                        <td className="table-cell font-semibold">{row.name}</td>
+                        <td className="table-cell">{row.from_city} → {row.to_city}</td>
+                        <td className="table-cell">{row.reservation_count}</td>
+                        <td className="table-cell font-bold text-primary-500">₹{row.total_revenue?.toFixed(2) || '0.00'}</td>
+                        <td className="table-cell font-bold text-green-600 dark:text-green-400">₹{row.total_paid?.toFixed(2) || '0.00'}</td>
+                      </>
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

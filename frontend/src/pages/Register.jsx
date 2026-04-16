@@ -31,60 +31,121 @@ function Register() {
     }
   };
 
+  const roles = [
+    { value: 'passenger', label: 'Passenger', icon: '👤' },
+    { value: 'train_official', label: 'Train Official', icon: '🚂' },
+    { value: 'crm_official', label: 'CRM Official', icon: '📊' },
+  ];
+
   return (
-    <div className="auth-container">
-      <h2>Register</h2>
-      {error && <div className="alert alert-error">{error}</div>}
-      {success && <div className="alert alert-success">{success}</div>}
-      <form onSubmit={handleSubmit}>
-        <div className="form-group">
-          <label htmlFor="username">Username</label>
-          <input
-            type="text"
-            id="username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            required
-          />
+    <div className="min-h-screen bg-gradient-to-br from-primary-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center p-4">
+      <div className="w-full max-w-md">
+        <div className="card p-8">
+          <div className="text-center mb-8">
+            <h1 className="text-4xl mb-2">🚂</h1>
+            <h2 className="text-3xl font-bold text-primary-500">Register</h2>
+            <p className="text-gray-600 dark:text-gray-400 mt-2">Create your account</p>
+          </div>
+
+          {error && (
+            <div className="alert-error mb-6">
+              {error}
+            </div>
+          )}
+          {success && (
+            <div className="alert-success mb-6">
+              {success}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label className="form-label">Username</label>
+              <input
+                type="text"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                className="form-input"
+                placeholder="Choose a username"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="form-label">Email</label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="form-input"
+                placeholder="Enter your email"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="form-label">Password</label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="form-input"
+                placeholder="Create a password"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="form-label">Role</label>
+              <div className="grid grid-cols-3 gap-2">
+                {roles.map(r => (
+                  <label key={r.value} className={`p-3 rounded-lg border-2 cursor-pointer text-center transition ${
+                    role === r.value 
+                      ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/20' 
+                      : 'border-gray-300 dark:border-gray-600 hover:border-primary-300'
+                  }`}>
+                    <input 
+                      type="radio" 
+                      value={r.value} 
+                      checked={role === r.value}
+                      onChange={(e) => setRole(e.target.value)}
+                      className="hidden"
+                    />
+                    <div className="text-2xl">{r.icon}</div>
+                    <div className="text-xs font-semibold mt-1">{r.label}</div>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <button 
+              type="submit" 
+              className="btn-primary w-full mt-6"
+              disabled={loading}
+            >
+              {loading ? (
+                <span className="flex items-center gap-2">
+                  <span className="animate-spin">⏳</span>
+                  Registering...
+                </span>
+              ) : (
+                'Register'
+              )}
+            </button>
+          </form>
+
+          <div className="mt-6 text-center border-t border-gray-300 dark:border-gray-600 pt-6">
+            <p className="text-gray-600 dark:text-gray-400">
+              Already have an account?{' '}
+              <button 
+                onClick={() => navigate('/login')}
+                className="text-primary-500 hover:text-primary-600 font-semibold transition"
+              >
+                Login here
+              </button>
+            </p>
+          </div>
         </div>
-        <div className="form-group">
-          <label htmlFor="email">Email</label>
-          <input
-            type="email"
-            id="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-        </div>
-        <div className="form-group">
-          <label htmlFor="password">Password</label>
-          <input
-            type="password"
-            id="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-        </div>
-        <div className="form-group">
-          <label htmlFor="role">User Role</label>
-          <select
-            id="role"
-            value={role}
-            onChange={(e) => setRole(e.target.value)}
-          >
-            <option value="passenger">Passenger</option>
-            <option value="train_official">Train Official</option>
-            <option value="crm_official">CRM Official</option>
-          </select>
-        </div>
-        <button type="submit" className="btn" disabled={loading}>
-          {loading ? 'Registering...' : 'Register'}
-        </button>
-      </form>
-      <div className="auth-link">
-        Already have an account? <a onClick={() => navigate('/login')}>Login here</a>
       </div>
     </div>
   );

@@ -26,36 +26,74 @@ function Login({ onLogin }) {
   };
 
   return (
-    <div className="auth-container">
-      <h2>Login</h2>
-      {error && <div className="alert alert-error">{error}</div>}
-      <form onSubmit={handleSubmit}>
-        <div className="form-group">
-          <label htmlFor="username">Username</label>
-          <input
-            type="text"
-            id="username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            required
-          />
+    <div className="min-h-screen bg-gradient-to-br from-primary-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center p-4">
+      <div className="w-full max-w-md">
+        <div className="card p-8">
+          <div className="text-center mb-8">
+            <h1 className="text-4xl mb-2">🚂</h1>
+            <h2 className="text-3xl font-bold text-primary-500">Login</h2>
+            <p className="text-gray-600 dark:text-gray-400 mt-2">Welcome back to Railway Reservation</p>
+          </div>
+
+          {error && (
+            <div className="alert-error mb-6">
+              {error}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label className="form-label">Username</label>
+              <input
+                type="text"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                className="form-input"
+                placeholder="Enter your username"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="form-label">Password</label>
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="form-input"
+                placeholder="Enter your password"
+                required
+              />
+            </div>
+
+            <button 
+              type="submit" 
+              className="btn-primary w-full mt-6"
+              disabled={loading}
+            >
+              {loading ? (
+                <span className="flex items-center gap-2">
+                  <span className="animate-spin">⏳</span>
+                  Logging in...
+                </span>
+              ) : (
+                'Login'
+              )}
+            </button>
+          </form>
+
+          <div className="mt-6 text-center border-t border-gray-300 dark:border-gray-600 pt-6">
+            <p className="text-gray-600 dark:text-gray-400">
+              Don't have an account?{' '}
+              <button 
+                onClick={() => navigate('/register')}
+                className="text-primary-500 hover:text-primary-600 font-semibold transition"
+              >
+                Register here
+              </button>
+            </p>
+          </div>
         </div>
-        <div className="form-group">
-          <label htmlFor="password">Password</label>
-          <input
-            type="password"
-            id="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-        </div>
-        <button type="submit" className="btn" disabled={loading}>
-          {loading ? 'Logging in...' : 'Login'}
-        </button>
-      </form>
-      <div className="auth-link">
-        Don't have an account? <a onClick={() => navigate('/register')}>Register here</a>
       </div>
     </div>
   );
